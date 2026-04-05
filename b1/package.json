@@ -1,0 +1,31 @@
+{
+  "name": "placeprep-backend",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "db:init": "psql $DATABASE_URL -f db/schema.sql",
+    "test": "cross-env NODE_ENV=test NODE_OPTIONS=--experimental-vm-modules jest --runInBand --forceExit"
+  },
+  "dependencies": {
+    "axios": "^1.6.5",
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.1",
+    "express": "^4.18.2",
+    "express-validator": "^7.0.1",
+    "helmet": "^7.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "morgan": "^1.10.0",
+    "pg": "^8.11.3"
+  },
+  "devDependencies": {
+    "autocannon": "^8.0.0",
+    "cross-env": "^10.1.0",
+    "jest": "^30.3.0",
+    "nock": "^14.0.11",
+    "nodemon": "^3.0.3",
+    "supertest": "^7.2.2"
+  }
+}

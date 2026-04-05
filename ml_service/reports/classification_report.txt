@@ -1,0 +1,26 @@
+============================================================
+  PlacePrep AI — Classification Report
+  Generated: 2026-04-05T14:07:25.573760
+============================================================
+
+Best Model      : Random Forest
+Validation Acc  : 0.6412
+Validation F1   : 0.6210
+Validation AUC  : 0.6740
+
+------------------------------------------------------------
+  TEST SET PERFORMANCE
+------------------------------------------------------------
+
+Test Accuracy   : 0.6200
+Test ROC-AUC    : 0.6415
+
+              precision    recall  f1-score   support
+
+  Not Placed       0.54      0.50      0.52       164
+      Placed       0.67      0.70      0.69       236
+
+    accuracy                           0.62       400
+   macro avg       0.60      0.60      0.60       400
+weighted avg       0.62      0.62      0.62       400
+

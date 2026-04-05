@@ -1,0 +1,140 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=DM+Serif+Display&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222 58% 8%;
+    --foreground: 210 20% 98%;
+
+    --card: 220 33% 11%;
+    --card-foreground: 210 20% 98%;
+
+    --popover: 220 33% 11%;
+    --popover-foreground: 210 20% 98%;
+
+    --primary: 217 91% 53%;
+    --primary-foreground: 210 20% 98%;
+
+    --secondary: 217 19% 17%;
+    --secondary-foreground: 210 20% 98%;
+
+    --muted: 217 19% 17%;
+    --muted-foreground: 220 9% 46%;
+
+    --accent: 217 19% 17%;
+    --accent-foreground: 210 20% 98%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 20% 98%;
+
+    --success: 160 84% 39%;
+    --success-foreground: 210 20% 98%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 222 58% 8%;
+
+    --border: 217 19% 17%;
+    --input: 217 19% 17%;
+    --ring: 217 91% 53%;
+
+    --radius: 0.25rem;
+
+    --sidebar-background: 222 58% 8%;
+    --sidebar-foreground: 210 20% 98%;
+    --sidebar-primary: 217 91% 53%;
+    --sidebar-primary-foreground: 210 20% 98%;
+    --sidebar-accent: 217 19% 17%;
+    --sidebar-accent-foreground: 210 20% 98%;
+    --sidebar-border: 217 19% 17%;
+    --sidebar-ring: 217 91% 53%;
+
+    --elevated: 217 19% 17%;
+  }
+
+  .dark {
+    --background: 222 58% 8%;
+    --foreground: 210 20% 98%;
+    --card: 220 33% 11%;
+    --card-foreground: 210 20% 98%;
+    --popover: 220 33% 11%;
+    --popover-foreground: 210 20% 98%;
+    --primary: 217 91% 53%;
+    --primary-foreground: 210 20% 98%;
+    --secondary: 217 19% 17%;
+    --secondary-foreground: 210 20% 98%;
+    --muted: 217 19% 17%;
+    --muted-foreground: 220 9% 46%;
+    --accent: 217 19% 17%;
+    --accent-foreground: 210 20% 98%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 20% 98%;
+    --border: 217 19% 17%;
+    --input: 217 19% 17%;
+    --ring: 217 91% 53%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+}
+
+@layer utilities {
+  .font-mono-num {
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .card-stagger {
+    animation: cardEntrance 0.4s ease-out forwards;
+    opacity: 0;
+  }
+
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      hsl(var(--card)) 0%,
+      hsl(var(--elevated)) 50%,
+      hsl(var(--card)) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+}
+
+@keyframes cardEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@keyframes gaugeStroke {
+  from { stroke-dashoffset: 283; }
+}
+
+@keyframes lineGrow {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
